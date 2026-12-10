@@ -1,4 +1,4 @@
-export const whatsappComercial = "5546988271599";
+gitexport const whatsappComercial = "5546988271599";
 
 // Preços de divulgação. Não atualizam contratos ou assinaturas existentes.
 export const precosPlanosCentavos = {

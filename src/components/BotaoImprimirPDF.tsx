@@ -28,9 +28,17 @@ export default function BotaoImprimirPDF({ documento, arquivo, className, style,
       link.click();
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 60000);
-    } catch {
-      setErro("Não foi possível gerar o PDF. Tente novamente.");
-    } finally {
+    } catch (error) {
+  console.error("[Glass Code] Erro ao gerar PDF:", error);
+
+  const mensagem =
+    error instanceof Error
+      ? error.message
+      : String(error);
+
+  setErro("Não foi possível gerar o PDF. Verifique o console.");
+  console.error("[Glass Code] Detalhes:", mensagem);
+} finally {
       emAndamento.current = false;
       setGerando(false);
     }

@@ -2286,25 +2286,25 @@ router.push(
       <div className="flex w-full min-w-0 flex-col">
         <Header nomeEmpresa={nomeEmpresa} usuarioEmail={user.email || ""} handleSignOut={signOut} />
 
-        <main className="min-w-0 flex-1 p-4 md:p-8 xl:p-10">
+        <main className="w-full min-w-0 flex-1 px-4 py-5 lg:px-6">
           <section
-            className="rounded-4xl border bg-surface p-6 shadow-[0_22px_45px_-35px_var(--shadow)] md:p-8"
+            className="rounded-lg border bg-surface p-4"
             style={{ borderColor: `color-mix(in srgb, ${theme.menuBackgroundColor} 10%, transparent)` }}
           >
-            <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
+            <div className="flex flex-col gap-4">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.22em]" style={{ color: theme.menuBackgroundColor }}>
-                  Composição do Orçamento
+                <p className="text-xs font-medium tracking-wide" style={{ color: theme.menuBackgroundColor }}>
+                  Comercial / Orçamentos
                 </p>
-                <h1 className="mt-3 text-3xl font-black tracking-tight md:text-4xl" style={{ color: theme.contentTextLightBg }}>
-                  Projetos da mesma obra
+                <h1 className="mt-1 text-xl font-semibold tracking-tight" style={{ color: theme.contentTextLightBg }}>
+                  Central de Orçamentos
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-6 opacity-70" style={{ color: theme.contentTextLightBg }}>
-                  Cada projeto enviado pelos cálculos entra aqui como um item do mesmo cliente, pronto para revisar, imprimir e depois salvar como Orçamento único.
+                <p className="mt-1 text-sm leading-5 text-text-secondary" style={{ color: theme.contentTextLightBg }}>
+                  Revise os projetos e materiais da obra, confira os valores e salve ou imprima o orçamento.
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-[repeat(5,minmax(92px,1fr))_minmax(190px,1.55fr)]">
+              <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-3 xl:grid-cols-[repeat(5,minmax(0,1fr))_minmax(190px,1.4fr)]">
                 <ResumoCard icon={<Layers3 size={22} />} label="Vãos" value={String(totais.projetos)} />
                 <ResumoCard icon={<Plus size={22} />} label="Peças dos vãos" value={String(totais.pecasVaos)} />
                 <ResumoCard icon={<Plus size={22} />} label="Peças avulsas" value={String(totais.pecasAvulsas)} />
@@ -2315,8 +2315,8 @@ router.push(
             </div>
           </section>
 
-          <section className="mt-6 rounded-3xl border bg-surface p-5 shadow-sm" style={{ borderColor: `color-mix(in srgb, ${theme.menuBackgroundColor} 9%, transparent)` }}>
-            <div className="grid gap-4">
+          <section className="mt-4 rounded-lg border bg-surface p-4" style={{ borderColor: `color-mix(in srgb, ${theme.menuBackgroundColor} 9%, transparent)` }}>
+            <div className="grid gap-3 border-b border-border pb-4">
               <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(160px,0.65fr)_minmax(0,1.3fr)_minmax(0,1.3fr)] [&>label]:min-w-0">
               <Field label="Nº Orçamento">
                 <input
@@ -2365,7 +2365,8 @@ router.push(
                   type="button"
                   onClick={salvarOrcamento}
                   disabled={salvando}
-                  className="inline-flex items-center gap-2 rounded-xl border border-border px-4 py-3 text-sm font-semibold text-text-secondary"
+                  className="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-on-primary disabled:opacity-60"
+                  style={{ backgroundColor: theme.buttonDarkBg }}
                   title="Salvar esta composição como Orçamento único."
                  data-gc-save="true">
                   <Save size={16} />
@@ -2415,7 +2416,7 @@ router.push(
               <p className="mt-4 rounded-2xl bg-surface-secondary px-4 py-3 text-sm font-bold text-text-secondary">{mensagem}</p>
             ) : null}
 
-            <section className="mt-5 rounded-2xl border border-border bg-white p-4">
+            <section className="mt-4 rounded-lg border border-border bg-surface p-4">
               <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
                 <div>
                   <h2 className="text-base font-semibold text-text-primary">Materiais avulsos</h2>
@@ -2562,7 +2563,7 @@ router.push(
                     return (
                       <article
                         key={item.id}
-                        className="rounded-2xl border border-border bg-surface p-4 shadow-sm"
+                        className="rounded-lg border border-border bg-surface p-4"
                       >
                         <div className="flex flex-col gap-4 lg:flex-row">
                           <div className="flex h-56 shrink-0 items-center justify-center rounded-2xl bg-white p-4 lg:w-72">
@@ -2844,7 +2845,7 @@ router.push(
                   }
 
                   return (
-                  <article key={item.id} className="rounded-2xl border border-border bg-surface p-4 shadow-sm">
+                  <article key={item.id} className="rounded-lg border border-border bg-surface p-4">
                     <div className="flex flex-col gap-4 lg:flex-row">
                       <div className="flex h-56 shrink-0 items-center justify-center rounded-2xl bg-white p-4 lg:w-72">
                         {foraEsquadro ? (
@@ -3293,7 +3294,7 @@ router.push(
             ) : null}
 
             {otimizacaoPerfis.length > 0 || otimizacaoAcessoriosPacote.length > 0 ? (
-              <section className="mt-5 rounded-2xl border border-border bg-white p-4">
+              <section className="mt-4 rounded-lg border border-border bg-surface p-4">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <h2 className="text-lg font-black tracking-tight text-text-primary">Relação de materiais otimizada</h2>
@@ -3509,11 +3510,11 @@ router.push(
 
 function ResumoCard({ icon, label, value, strong = false }: { icon: React.ReactNode; label: string; value: string; strong?: boolean }) {
   return (
-    <div className={`rounded-2xl border bg-surface/80 shadow-sm ${strong ? "border-success-soft p-4" : "border-border p-3"}`}>
+    <div className={`min-w-0 px-4 py-3 ${strong ? "bg-surface-secondary" : "bg-surface"}`}>
       <div className="flex items-center gap-3">
-        <div className={`${strong ? "h-11 w-11 bg-success-soft text-success" : "h-9 w-9 bg-surface-secondary text-text-primary"} flex items-center justify-center rounded-xl`}>{icon}</div>
+        <div className="shrink-0 text-text-secondary" aria-hidden="true">{icon}</div>
         <div>
-          <p className={`${strong ? "text-[11px]" : "text-[10px]"} font-medium uppercase tracking-[0.14em] text-text-secondary`}>{label}</p>
+          <p className="text-xs font-medium text-text-secondary">{label}</p>
           <p className={`mt-1 text-text-primary ${strong ? "text-xl font-bold" : "text-base font-semibold"}`}>{value}</p>
         </div>
       </div>
@@ -3532,8 +3533,8 @@ function TotalResumo({ label, value, strong = false }: { label: string; value: s
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <label className="block rounded-2xl border border-border bg-white px-4 py-3">
-      <span className="mb-1 block text-[10px] font-black uppercase tracking-[0.16em] text-text-secondary">{label}</span>
+    <label className="block min-w-0 rounded-md border border-border bg-surface px-3 py-2 focus-within:border-border-strong focus-within:ring-1 focus-within:ring-border-strong">
+      <span className="mb-1.5 block text-xs font-medium text-text-secondary">{label}</span>
       {children}
     </label>
   );

@@ -1,4 +1,4 @@
-//app/(projetos)/central-impressao/page.tsx
+//app/relatorios/centralimpressao/CentralImpressaoPDF.tsx
 "use client";
 
 /* eslint-disable jsx-a11y/alt-text */
@@ -1979,7 +1979,7 @@ const possuiRelacaoObra =
 
             if (ehVidroAvulso) {
               return (
-                <View key={item.id} style={[styles.card, styles.avulsoCard]} break={index > 0}>
+                <View key={item.id} style={[styles.card, styles.avulsoCard]}>
                   <View style={{ flexDirection: "row", gap: 9 }}>
                     {foraEsquadro ? (
                       <View style={[styles.imageWrap, { width: 194, height: 134 }]}>
